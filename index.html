@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Het Jasani — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+  /* 🔥 PREMIUM DARK BASE */
+  --bg: #050507;
+  --surface: #0e0e14;
+  --surface2: #16161d;
+
+  /* 🎯 BORDERS */
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+
+  /* 🔥 ACCENTS (UPGRADED) */
+  --accent: #ff8d4f;
+  --accent2: #21f10a;
+  --accent3: #f6ee0b;
+
+  /* ✨ TEXT IMPROVEMENT */
+  --text: #f8f9ff;
+  --muted: #9aa0c3;
+  --faint: #4b4f70;
+
+  /* 🎯 FONTS */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(10,10,15,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: linear-gradient(135deg, #f59f1d, #e2ff0b); padding: 0.45rem 1.2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero-grid { position: absolute; inset: 0; opacity: 0.15; background-image: linear-gradient(var(--border2) 1px, transparent 1px), linear-gradient(90deg, var(--border2) 1px, transparent 1px); background-size: 60px 60px; }
+.hero-glow {
+  position: absolute;
+  top: 20%;
+  left: 30%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    ellipse,
+    rgba(79,124,255,0.15) 0%,
+    rgba(139,92,246,0.12) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(91,127,255,0.1); border: 1px solid rgba(91,127,255,0.25); color: var(--accent); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2rem; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+  .hero-name { font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .hero-name .line2 { display: block; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-role { font-size: 1.2rem; color: var(--muted); font-weight: 300; margin-bottom: 2.5rem; max-width: 520px; }
+  .hero-role strong { color: var(--text); font-weight: 500; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #fff; padding: 0.85rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover {
+  background: linear-gradient(135deg, #4f7cff, #8b5cf6);
+  box-shadow: 0 8px 25px rgba(79,124,255,0.25);
+  transform: translateY(-2px);
+}  .btn-ghost { border: 1px solid var(--border2); color: var(--text); padding: 0.85rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 400; font-size: 0.95rem; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-scroll { position: absolute; bottom: 3rem; left: 3rem; display: flex; align-items: center; gap: 10px; color: var(--faint); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .scroll-line { width: 40px; height: 1px; background: var(--faint); }
+  section { padding: 6rem 3rem; }
+  .section-header { margin-bottom: 4rem; }
+  .section-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .section-sub { color: var(--muted); font-size: 1.05rem; margin-top: 0.75rem; max-width: 560px; font-weight: 300; }
+  .divider { height: 1px; background: var(--border); margin: 0 3rem; }
+  #about { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-left p { color: var(--muted); line-height: 1.85; margin-bottom: 1.25rem; font-size: 1.02rem; }
+  .about-left p strong { color: var(--text); font-weight: 500; }
+  .about-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .info-card h4 { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1rem; }
+  .info-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 1rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--muted); flex-shrink: 0; }
+  .info-val { color: var(--text); text-align: right; }
+  .info-val a { color: var(--accent); text-decoration: none; }
+  .info-val a:hover { text-decoration: underline; }
+  .career-statement { background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 1.5rem 1.75rem; margin-top: 2rem; }
+  .career-statement blockquote { font-size: 1rem; font-style: italic; color: var(--text); line-height: 1.8; font-weight: 300; }
+  .career-statement cite { display: block; margin-top: 1rem; font-size: 0.82rem; color: var(--muted); font-style: normal; }
+  .skills-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.skill-group {
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 2rem;
+  overflow: hidden;
+}  
+.skill-group:hover {
+  box-shadow:
+    0 0 30px rgba(79,124,255,0.2),
+    0 0 60px rgba(139,92,246,0.15);
+}
+ .skill-group::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(79,124,255,0.15),
+    rgba(139,92,246,0.15)
+  );
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none;
+}
+.skill-group:hover::before {
+  opacity: 1;
+}
+.skill-group:hover .skill-group-title {
+  color: var(--accent);
+}
+.skill-group:hover .skill-tag {
+  border-color: var(--accent2);
+  color: var(--text);
+}
+ .skill-group-title { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent3); margin-bottom: 1.25rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); padding: 0.3rem 0.85rem; border-radius: 100px; font-size: 0.82rem; }
+  #projects { background: var(--surface); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.75rem; }
+  .project-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; transition: all 0.25s; position: relative; overflow: hidden; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.25s; }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-card.featured { border-color: rgba(91,127,255,0.3); background: linear-gradient(135deg, rgba(91,127,255,0.04) 0%, var(--bg) 60%); }
+  .project-card.featured::before { opacity: 1; }
+  .project-label { display: inline-flex; align-items: center; gap: 6px; background: rgba(91,127,255,0.12); color: var(--accent); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 100px; }
+  .project-label.capstone { background: rgba(167,139,250,0.12); color: var(--accent2); }
+  .project-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+  .project-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.7; flex-grow: 1; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-pill { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 0.2rem 0.7rem; border-radius: 100px; font-size: 0.75rem; }
+  .project-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .project-bullets li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .project-bullets li::before { content: '▸'; color: var(--accent); margin-top: 2px; flex-shrink: 0; font-size: 0.75rem; }
+  .project-link { color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; transition: color 0.2s; }
+  .project-link:hover { color: var(--accent2); }
+  .education-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2rem 2.5rem; max-width: 640px; }
+  .edu-degree { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .edu-school { color: var(--accent); font-size: 1.05rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .edu-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .edu-highlight { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .edu-highlight::before { content: '◆'; color: var(--accent3); font-size: 0.6rem; margin-top: 5px; flex-shrink: 0; }
+  #experience { background: var(--surface); }
+  .timeline { display: flex; flex-direction: column; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 1px; background: var(--border2); }
+  .timeline-item { display: grid; grid-template-columns: 24px 1fr; gap: 1.5rem; padding-bottom: 3rem; position: relative; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; margin-top: 2px; flex-shrink: 0; }
+  .timeline-dot-inner { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .timeline-role { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .timeline-company { color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+  .timeline-meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 1rem; margin-top: 0.2rem; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.9rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.4rem; }
+  .timeline-bullets li::before { content: '—'; color: var(--faint); flex-shrink: 0; }
+  .docs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .doc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; }
+  .doc-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .doc-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+  .doc-preview { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; font-size: 0.82rem; color: var(--muted); line-height: 1.7; max-height: 200px; overflow: hidden; position: relative; margin-bottom: 1.5rem; }
+  .doc-preview::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(transparent, var(--surface2)); }
+  .doc-preview strong { color: var(--text); display: block; margin-bottom: 0.5rem; font-family: var(--font-display); font-size: 0.9rem; }
+  #contact { background: var(--surface); }
+  .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-left p { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; font-weight: 300; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; transition: border-color 0.2s; }
+  .contact-item:hover { border-color: var(--accent); }
+  .contact-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(91,127,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-icon svg { width: 16px; height: 16px; fill: var(--accent); }
+  .contact-item-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+  .contact-item-val { font-size: 0.9rem; color: var(--text); }
+  .availability-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); color: var(--accent3); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem; }
+  .availability-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
+  footer { padding: 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { color: var(--faint); font-size: 0.85rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid, .docs-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .divider { margin: 0 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    .hero-scroll { display: none; }
+    .project-card.featured { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">het<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#documents">Documents</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:jasanihet2812@email.com" class="nav-cta">Hire me</a>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content  fade-in delay-1">
+    <div class="hero-tag">Available for internship &amp; entry-level roles</div>
+    <h1 class="hero-name">Het<br><span class="line2">Jasani.</span></h1>
+    <p class="hero-role">
+      <strong>Full Stack Developer</strong> — building modern web applications with React, Node.js &amp; MongoDB. Based in <strong>Toronto, ON</strong>.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5h11M8.5 3l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        View Projects
+      </a>
+      <a href="https://github.com/hetj2004" target="_blank" class="btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/het-jasani-a0b999319" target="_blank" class="btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll to explore</div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="section-header fade-in">
+    <div class="section-tag">01 — Personal Data</div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-sub">Developer, problem-solver, and lifelong learner based in Toronto.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-left fade-in">
+      <p>I'm a <strong>Full Stack Developer</strong> currently completing my Advanced Diploma in Computer Programming &amp; Analysis at George Brown College (graduating 2026). I build scalable, production-quality web applications using modern JavaScript ecosystems.</p>
+      <p>My journey into software is shaped by a genuine curiosity about systems — how they're designed, how they scale, and how they serve real people. Every project is an opportunity to write cleaner, smarter, more purposeful code.</p>
+      <p>I've worked in fast-paced operational environments — from Amazon warehouses to building security — which has given me an edge in <strong>working under pressure</strong>, thinking analytically, and communicating clearly across teams.</p>
+      <div class="career-statement">
+        <blockquote>"We are the facilitators of our own creative evolution." This resonates deeply with how I see software development. I believe we are defined not by the tools we know today, but by the intellectual hunger that drives us to master tomorrow's. My motivation is rooted in empathy: building things that make people's lives easier, better, or a little less frustrating. I see myself as a practitioner first — someone who learns by building. As I step into my career, my goal is to contribute to teams where engineering is treated as craft, where shipping code means shipping value, and where learning is not just encouraged but expected. I intend to evolve continuously — from junior developer to systems thinker to technical leader — guided by curiosity, grit, and the belief that the best code is always yet to be written.</blockquote>
+        <cite>— Career Philosophy / Statement of Goals</cite>
+      </div>
+    </div>
+    <div class="about-right fade-in">
+      <div class="info-card">
+        <h4>Personal Info</h4>
+        <div class="info-row"><span class="info-label">Location</span><span class="info-val">Toronto, ON, Canada</span></div>
+        <div class="info-row"><span class="info-label">Email</span><span class="info-val"><a href="mailto:jasanihet2812@email.com">jasanihet2812@email.com</a></span></div>
+        <div class="info-row"><span class="info-label">Phone</span><span class="info-val">+1 (437) 808-4383</span></div>
+        <div class="info-row"><span class="info-label">GitHub</span><span class="info-val"><a href="https://github.com/hetj2004" target="_blank">hetj2004</a></span></div>
+        <div class="info-row"><span class="info-label">LinkedIn</span><span class="info-val"><a href="https://linkedin.com/in/het-jasani-a0b999319/" target="_blank">het-jasania</a></span></div>
+        <div class="info-row"><span class="info-label">Status</span><span class="info-val" style="color:var(--accent3)">Open to opportunities</span></div>
+      </div>
+      <div class="info-card">
+        <h4>Academic Credentials</h4>
+        <div class="info-row"><span class="info-label">Credential</span><span class="info-val">Advanced Diploma</span></div>
+        <div class="info-row"><span class="info-label">Program</span><span class="info-val">Computer Programming &amp; Analysis</span></div>
+        <div class="info-row"><span class="info-label">Institution</span><span class="info-val">George Brown College</span></div>
+        <div class="info-row"><span class="info-label">Graduation</span><span class="info-val">Expected 2026</span></div>
+        <div class="info-row"><span class="info-label">Focus</span><span class="info-val">Full Stack Development</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-tag">02 — Technical Skills</div>
+    <h2 class="section-title">What I Work With</h2>
+    <p class="section-sub">A modern, production-focused skill set across the full stack.</p>
+  </div>
+  <div class="skills-wrapper fade-in delay-1">
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">React.js</span><span class="skill-tag">TypeScript</span><span class="skill-tag">JavaScript ES6+</span><span class="skill-tag">Tailwind CSS</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in visible">
+      <div class="skill-group-title">Backend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">REST APIs</span><span class="skill-tag">GraphQL</span><span class="skill-tag">Apollo Server</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MongoDB</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools &amp; DevOps</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git / GitHub</span><span class="skill-tag">Docker</span><span class="skill-tag">AWS (basic)</span><span class="skill-tag">Postman</span><span class="skill-tag">CI/CD basics</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Mobile</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SwiftUI</span><span class="skill-tag">CoreData</span><span class="skill-tag">iOS Development</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Concepts</div>
+      <div class="skill-tags">
+        <span class="skill-tag">OOP</span><span class="skill-tag">MVC Architecture</span><span class="skill-tag">Agile/Scrum</span><span class="skill-tag">JWT Auth</span><span class="skill-tag">RBAC</span><span class="skill-tag">Socket.io</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-header fade-in">
+    <div class="section-tag">03 — Academic Work Experience</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">5 academic work samples including the Capstone project.</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card featured fade-in" style="grid-column:1/-1">
+      <div><span class="project-label capstone">&#9733; Capstone Project</span></div>
+      <div class="project-title">ITraX — IT Asset Management System</div>
+      <p class="project-desc">A comprehensive full-stack web application for managing IT assets across an organization. Built with role-based dashboards for Admins and Employees, secure JWT authentication, real-time tracking, and a full reporting system.</p>
+      <ul class="project-bullets">
+        <li><strong style="color:var(--text)">Project Summary:</strong> End-to-end IT asset management solution enabling organizations to track, request, and report on hardware/software assets in real-time.</li>
+        <li><strong style="color:var(--text)">Project Vision:</strong> Replace manual spreadsheet-based asset tracking with a secure, scalable, role-aware web platform that reduces asset loss and improves accountability.</li>
+        <li><strong style="color:var(--text)">Business Requirements:</strong> Dual-role system (Admin/Employee), secure login, asset CRUD operations, request workflows, reporting dashboard, and audit trails.</li>
+        <li><strong style="color:var(--text)">System Implementation:</strong> React + Tailwind CSS frontend, Node.js/Express REST API backend, MongoDB for persistent storage, JWT + RBAC for auth.</li>
+        <li><strong style="color:var(--text)">Design:</strong> Responsive UI with role-specific dashboards following MVC architecture with clear separation of concerns.</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">React.js</span><span class="tech-pill">Tailwind CSS</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express.js</span><span class="tech-pill">MongoDB</span><span class="tech-pill">JWT</span><span class="tech-pill">RBAC</span><span class="tech-pill">REST API</span>
+      </div>
+      <a href="https://github.com/hetj2004" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div><span class="project-label">Work Sample 2</span></div>
+      <div class="project-title">GraphQL Employee Management System</div>
+      <p class="project-desc">A GraphQL API service built with Apollo Server and Node.js. Full CRUD operations with MongoDB integration demonstrate measurable performance improvements over traditional REST for complex data access patterns.</p>
+      <ul class="project-bullets">
+        <li>Built schema with mutations, queries, and resolvers using Apollo Server</li>
+        <li>Integrated MongoDB with Mongoose ODM for persistent storage</li>
+        <li>Demonstrated improved performance for nested resource fetching vs REST</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">GraphQL</span><span class="tech-pill">Apollo Server</span><span class="tech-pill">Node.js</span><span class="tech-pill">MongoDB</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div><span class="project-label">Work Sample 3</span></div>
+      <div class="project-title">Sudoku Master (iOS App)</div>
+      <p class="project-desc">A native iOS puzzle game built with SwiftUI. Features intelligent puzzle generation, persistent score tracking via CoreData, and clean accessible UI following iOS HIG guidelines.</p>
+      <ul class="project-bullets">
+        <li>Built complete game logic in Swift — puzzle generation, validation, hints</li>
+        <li>Persistent score &amp; progress tracking with CoreData</li>
+        <li>Delivered native iOS UI/UX patterns using SwiftUI declarative framework</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">SwiftUI</span><span class="tech-pill">CoreData</span><span class="tech-pill">iOS</span><span class="tech-pill">Swift</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="education">
+  <div class="section-header fade-in">
+    <div class="section-tag">04 — Academic Credentials</div>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="fade-in projects-Grid">
+    <div class="education-card">
+      <div class="edu-degree">Computer Programming &amp; Analysis</div>
+      <div class="edu-school">George Brown College</div>
+      <div class="edu-meta">Advanced Diploma &nbsp;·&nbsp; Toronto, ON &nbsp;·&nbsp; Expected Graduation: 2026</div>
+      <div class="edu-highlight">Three-year advanced diploma program covering full-stack development, software architecture, databases, and systems analysis.</div>
+      <div class="edu-highlight">Capstone project: ITraX — a fully deployed IT Asset Management System with JWT auth, REST APIs, and role-based dashboards.</div>
+      <div class="edu-highlight">Key coursework: Web Development, OOP, Database Systems, Software Project Management, Mobile Development.</div>
+      <div class="edu-highlight">Actively developing DevOps and cloud skills (AWS, Docker, CI/CD) alongside academic curriculum.</div>
+    </div>
+<!--
+     <div class="fade-in">
+    <div class="education-card">
+      <div class="edu-degree">Java</div>
+      <div class="edu-school">SBEC</div>
+      <div class="edu-meta">Mumbai,IN &nbsp;Certificate: 2023</div>
+      <div class="edu-highlight">Developed object-oriented applications using core Java concepts such as classes, inheritance, polymorphism, and encapsulation.</div>
+      <div class="edu-highlight">Built backend logic and RESTful services using Java frameworks (e.g., Spring Boot) for scalable web applications.</div>
+      <div class="edu-highlight">Implemented data structures and algorithms in Java to solve complex computational problems efficiently.</div>
+      <div class="edu-highlight">Gained experience with exception handling, multithreading, and file I/O for robust and reliable application development.</div>
+    </div>
+      <div class="education-card">
+      <div class="edu-degree">Python</div>
+      <div class="edu-school">SBEC</div>
+      <div class="edu-meta">Mumbai,IN &nbsp;Certificate: 2024</div>
+      <div class="edu-highlight">Used Python for data processing, scripting, and automation to improve development efficiency.</div>
+      <div class="edu-highlight">Built machine learning models and performed data analysis using libraries such as NumPy, Pandas, and Scikit-learn.</div>
+      <div class="edu-highlight">Developed backend scripts and APIs using Python frameworks like Flask for lightweight web services.</div>
+      <div class="edu-highlight">Applied Python for problem-solving, including implementing algorithms, handling data structures, and performing debugging.</div>
+    </div>
+    -->
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-tag">05 — Professional Summary</div>
+    <h2 class="section-title">Work Experience</h2>
+  </div>
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div>
+        <div class="timeline-role">Freelance Web Developer (Student Projects)</div>
+        <div class="timeline-company">Independent / Mock Client Work</div>
+        <div class="timeline-meta">Toronto, ON</div>
+        <ul class="timeline-bullets">
+          <li>Designed and delivered 3+ responsive websites for personal brands and sample client use-cases</li>
+          <li>Improved page load speed by 30–40% using optimized assets and efficient CSS structure</li>
+          <li>Implemented forms, API integrations, and dynamic UI features to simulate real business requirements</li>
+          <li>Ensured cross-browser compatibility (Chrome, Edge, Safari) and mobile responsiveness</li>
+          <li>Collaborated with stakeholders (simulated clients) to iterate designs, improving user satisfaction and usability</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div>
+        <div class="timeline-role">Software Developer (Academic Applications)</div>
+        <div class="timeline-company">George Brown College</div>
+        <div class="timeline-meta">Toronto, ON</div>
+        <ul class="timeline-bullets">
+          <li>Built 5+ production-style applications, including chat systems, GraphQL APIs, and mobile apps</li>
+          <li>Developed backend services with Node.js and Express, handling concurrent user requests efficiently</li>
+          <li>Implemented GraphQL queries reducing over-fetching of data by ~40% compared to REST</li>
+          <li>Debugged and optimized application performance, reducing response time by ~20%</li>
+          <li>Delivered structured documentation, improving project clarity and evaluation scores</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="documents">
+  <div class="section-header fade-in">
+    <div class="section-tag">06 — Documents</div>
+    <h2 class="section-title">Resume &amp; Cover Letter</h2>
+    <p class="section-sub">Available for download and review.</p>
+  </div>
+  <div class="docs-grid fade-in">
+    <div class="doc-card">
+      <h3>Resume</h3>
+      <p>Full technical resume covering skills, projects, education, and work experience. Updated 2025.</p>
+      <div class="doc-preview">
+        <strong>Het Jasani — Full Stack Developer</strong>
+        Toronto, ON, Canada  •  jasanihet2812@email.com  •  (437) 808-4383
+GitHub: github.com/hetj2004  •  LinkedIn: linkedin.com/in/het-jasania
+
+PROFESSIONAL SUMMARY
+Detail-oriented and highly motivated Full Stack Developer with hands-on experience building scalable web applications, RESTful APIs, and modern SaaS platforms. Proficient in React, Node.js, MongoDB, and cloud-based development. Proven ability to deliver end-to-end solutions through academic and team-based projects, including a comprehensive IT Asset Management system (ITraX). Passionate about writing clean, efficient, maintainable code and continuously adopting emerging technologies.
+TECHNICAL SKILLS
+Frontend:  React.js, HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), TypeScript
+Backend:  Node.js, Express.js, REST APIs, GraphQL, Apollo Server
+Databases:  MongoDB, PostgreSQL, MySQL
+Tools & DevOps:  Git, GitHub, Docker, AWS (Fundamentals), Postman, VS Code
+Mobile:  SwiftUI, CoreData, iOS Development
+Practices:  OOP, MVC Architecture, Agile/Scrum, JWT Authentication, RBAC, CI/CD Basics
+PROJECTS
+ITraX – IT Asset Management System  |  Capstone Project
+•	Developed a full-stack web application for managing IT assets with role-based dashboards for Admin and Employee roles.
+•	Implemented secure authentication using JSON Web Tokens (JWT) and fine-grained Role-Based Access Control (RBAC).
+•	Designed and integrated RESTful APIs with MongoDB for persistent, scalable data storage following MVC architecture.
+•	Built a responsive, accessible UI using React and Tailwind CSS with modern UX best practices.
+•	Enabled real-time asset tracking, employee request handling, and an executive-level reporting and audit system.
+Technologies: React.js, Tailwind CSS, Node.js, Express.js, MongoDB, JWT, REST API
+GraphQL Employee Management System  |  Academic Project
+•	Architected a GraphQL API using Apollo Server and Node.js, replacing REST endpoints with type-safe, efficient queries.
+•	Implemented full CRUD operations with MongoDB integration using Mongoose ODM.
+•	Demonstrated measurable performance improvements over REST for complex, nested data access patterns.
+Technologies: GraphQL, Apollo Server, Node.js, MongoDB, Mongoose
+Real-Time Chat Application  |  Academic Project
+•	Built a production-ready real-time messaging system using WebSocket architecture via Socket.io.
+•	Implemented user session management, authentication flows, and persistent message storage.
+•	Designed scalable backend architecture capable of handling high volumes of concurrent users.
+Technologies: Node.js, Express.js, Socket.io, MongoDB
+Weather Application  |  Academic Project
+•	Created a responsive single-page application in React with real-time weather data from a third-party REST API.
+•	Implemented geolocation API for automatic location detection and dynamic UI updates based on live conditions.
+Technologies: React.js, REST API, JavaScript (ES6+), CSS3
+Sudoku Master  |  iOS Application
+•	Developed a native iOS puzzle game using SwiftUI with intelligent puzzle generation and complete game logic.
+•	Implemented persistent score tracking and game state management using CoreData.
+Technologies: SwiftUI, CoreData, Swift, iOS
+EDUCATION
+Computer Programming & Analysis (Advanced Diploma)
+George Brown College — Toronto, ON	Expected Graduation: 2026
+•	Comprehensive three-year advanced diploma covering full-stack web development, software architecture, databases, and systems analysis.
+•	Capstone project: ITraX — a fully functional IT Asset Management System demonstrating end-to-end development skills.
+•	Relevant coursework: Web Development, Object-Oriented Programming, Database Systems, Software Project Management, Mobile Development.
+WORK EXPERIENCE
+Security Guard / Concierge	Toronto, ON
+First Service Residential	
+•	Monitored building security infrastructure including CCTV systems and electronic access control platforms.
+•	Responded to emergencies such as fire alarms and critical incidents, demonstrating composure and clear communication under pressure.
+•	Produced detailed, accurate incident reports ensuring regulatory compliance and thorough operational documentation.
+•	Developed strong analytical thinking and accountability habits directly transferable to software debugging and team coordination.
+Warehouse Associate	Toronto, ON
+Amazon	
+•	Managed high-volume inventory operations including receiving, stowing, and real-time product tracking in a data-driven environment.
+•	Maintained exceptional accuracy and efficiency within fast-paced workflows with strict operational SLAs.
+•	Collaborated with cross-functional teams to consistently meet shift productivity targets and quality standards.
+ADDITIONAL INFORMATION
+•	Actively expanding DevOps and cloud expertise: AWS Solutions Architect fundamentals, Docker, and CI/CD pipelines.
+•	Open to internship and entry-level Full Stack Developer roles across product companies and technology startups.
+•	Strong communicator and collaborative team player with experience in high-pressure, fast-paced operational environments.
+
+      </div>
+      <a href="assets/Het_Jasani_Resume.docx" target="_blank" class="btn-primary" style="width:fit-content;font-size:0.85rem;padding:0.65rem 1.5rem;">
+  View Full Resume
+</a>
+    </div>
+    <div class="doc-card">
+      <h3>Cover Letter</h3>
+      <p>Sample cover letter for Full Stack Developer positions. Tailored for technology companies and innovative teams.</p>
+      <div class="doc-preview">
+        <strong>Cover Letter — Full Stack Developer Position</strong>
+        Dear Hiring Manager,
+I am writing to express my strong interest in the Full Stack Developer position at your organization. As a Computer Programming & Analysis student at George Brown College (graduating 2026), I have developed a robust, industry-aligned skill set in building modern web applications using React, Node.js, and MongoDB — and I am eager to bring both my technical abilities and genuine enthusiasm for software craft to a forward-thinking team.
+My most significant demonstration of full-stack capability is ITraX, my capstone project — a fully functional IT Asset Management System designed for enterprise use. This project required me to architect a secure, scalable solution from the ground up: I implemented JWT-based authentication with Role-Based Access Control (RBAC), designed and built a RESTful API layer backed by MongoDB, and developed responsive role-specific dashboards using React and Tailwind CSS. Beyond the technical execution, ITraX demanded that I think like a product engineer — balancing user experience, data integrity, and security across the full stack simultaneously.
+Alongside ITraX, I have built a real-time chat application using Socket.io, a GraphQL Employee Management System with Apollo Server, a React-based Weather Application with live API integration, and a native iOS puzzle game in SwiftUI. These projects collectively reflect my ability to work across diverse technologies and paradigms — not just as an academic exercise, but as a developer who is genuinely curious about how systems are built and how they can be built better.
+My professional background, though outside of software, has meaningfully shaped how I approach development work. As a Security Concierge at First Service Residential, I became disciplined about documentation, situational awareness, and performing reliably under pressure — qualities I apply directly to debugging, code review, and deadline-driven sprints. At Amazon, working within large-scale, data-intensive operational environments gave me a practical appreciation for the kinds of problems that well-engineered software exists to solve.
+I am actively developing my cloud and DevOps capabilities — including AWS, Docker, and CI/CD pipelines — and I am committed to being a developer who grows with the role. I am looking for an environment where engineering is treated as craft, where code quality matters, and where I can contribute meaningfully from day one while continuing to grow alongside experienced engineers.
+I would welcome the opportunity to discuss how my skills and ambitions align with your team's goals. Thank you sincerely for your time and consideration — I look forward to the possibility of contributing to your organization.
+Sincerely,
+Het Jasani
+Full Stack Developer
+(437) 808-4383  •  jasanihet2812@email.com
+
+      </div>
+      <a href="assets/Het_Jasani_Cover_Letter.docx" target="_blank" class="btn-ghost" style="width:fit-content;font-size:0.85rem;padding:0.65rem 1.5rem;">
+  View Full Cover Letter
+</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="contact-left fade-in">
+      <div class="section-tag">07 — Contact</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Let's Work Together</h2>
+      <div class="availability-badge">Open to internship &amp; entry-level roles</div>
+      <p>I'm actively looking for Full Stack Developer opportunities. If you're building something great and need a motivated developer who takes craft seriously, I'd love to hear from you.</p>
+    </div>
+    <div class="fade-in">
+      <div class="contact-items">
+        <a href="mailto:jasanihet2812@email.com" class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="contact-item-label">Email</div><div class="contact-item-val">jasanihet2812@email.com</div></div>
+        </a>
+        <a href="tel:4378084383" class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.91a16 16 0 006.17 6.17l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><div class="contact-item-label">Phone</div><div class="contact-item-val">(437) 808-4383</div></div>
+        </a>
+        <a href="https://github.com/hetj2004" target="_blank" class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></div>
+          <div><div class="contact-item-label">GitHub</div><div class="contact-item-val">github.com/hetj2004</div></div>
+        </a>
+        <a href="https://linkedin.com/in/het-jasani-a0b999319/" target="_blank" class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div><div class="contact-item-label">LinkedIn</div><div class="contact-item-val">linkedin.com/in/het-jasania</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">&#169; 2026 Het Jasani. Built with HTML, CSS &amp; JavaScript.</div>
+  <div class="footer-links">
+    <a href="https://github.com/hetj2004" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/het-jasani-a0b999319/" target="_blank">LinkedIn</a>
+    <a href="mailto:jasanihet2812@email.com">Email</a>
+    <a href="#hero">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const h = document.getElementById('hamburger');
+  const isOpen = links.style.display === 'flex' && links.style.flexDirection === 'column';
+  if (!isOpen) {
+    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(10,10,15,0.98);padding:1.5rem;gap:1.25rem;border-bottom:1px solid rgba(255,255,255,0.07);z-index:99';
+    h.children[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    h.children[1].style.opacity = '0';
+    h.children[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    links.removeAttribute('style');
+    h.children[0].style.transform = '';
+    h.children[1].style.opacity = '';
+    h.children[2].style.transform = '';
+  }
+}
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#'+current ? 'var(--text)' : ''; });
+});
+</script>
+</body>
+</html>
